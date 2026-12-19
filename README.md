@@ -190,6 +190,13 @@ Operational Readiness Assurance uses an explicit policy, initiative inventory, P
 
 READY means the modeled controls satisfy the current policy snapshot. It does not authorize deployment, certify compliance, guarantee success, or replace human organizational judgment.
 
-## Next Feature
+## Reproduce the readiness example
 
-The next substantial planned feature is readiness-state history and control closure tracking so changes in unresolved controls can be reviewed across snapshots without changing the current deterministic decision rules.
+The dated history report uses the existing deterministic readiness policy to track unresolved controls and record closures with their current evidence references. Urgency is scored separately. Use one full fictional or approved snapshot per date, with the same initiative inventory and the assessment CSV columns already documented.
+
+```sh
+python -m analysis.readiness_history path/2026-12-01.csv path/2026-12-02.csv
+python -m unittest discover -s tests
+```
+
+The snapshots carry their source evidence states (CURRENT, STALE, MISSING). The report preserves them and compares states over time. A closure records a change in the supplied evidence, and the report does not verify the underlying evidence artifact. AI assisted with implementation and regression testing.
