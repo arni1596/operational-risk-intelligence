@@ -1,5 +1,7 @@
 # Operational risk review
 
+> Archived exploratory study. The scoring and readiness examples remain available for reference; the weights and thresholds are illustrative and not production controls.
+
 Two Python workflows for reviewing fictional operations data: one ranks work by risk signals, the other checks whether required readiness evidence is present. A low risk score does not mean an initiative is ready.
 
 ## Risk scoring
